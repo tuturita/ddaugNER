@@ -12,6 +12,7 @@ from ddaugner.resources.conll_entities import ConllGazetteer
 from ddaugner.resources.wgold_names import WGoldNamesGazetteer
 from ddaugner.resources.dekker import DekkerFantasyPERGazetteer
 from ddaugner.resources.the_elder_scrolls import TheElderScrollsNamesGazetteer
+from ddaugner.resources.character_names import CharacterNamesGazetteer
 
 
 def rand_sent_entity_indices(
@@ -273,6 +274,39 @@ class TheElderScrollsAugmenter(LabelWiseNERAugmenter):
         return splitted_name, "PER"
 
 
+class EvangelionAugmenter(LabelWiseNERAugmenter):
+    def __init__(self) -> None:
+        self.name_gazetteer = CharacterNamesGazetteer("evangelion_names.json")
+        super().__init__({"PER"})
+
+    def replacement_entity(
+        self, prev_entity_tokens: List[str], prev_entity_type: str
+    ) -> Tuple[List[str], str]:
+        return self.name_gazetteer.random_name().split(), "PER"
+
+
+class ShrekAugmenter(LabelWiseNERAugmenter):
+    def __init__(self) -> None:
+        self.name_gazetteer = CharacterNamesGazetteer("shrek_names.json")
+        super().__init__({"PER"})
+
+    def replacement_entity(
+        self, prev_entity_tokens: List[str], prev_entity_type: str
+    ) -> Tuple[List[str], str]:
+        return self.name_gazetteer.random_name().split(), "PER"
+
+
+class StarWarsAugmenter(LabelWiseNERAugmenter):
+    def __init__(self) -> None:
+        self.name_gazetteer = CharacterNamesGazetteer("star_wars_names.json")
+        super().__init__({"PER"})
+
+    def replacement_entity(
+        self, prev_entity_tokens: List[str], prev_entity_type: str
+    ) -> Tuple[List[str], str]:
+        return self.name_gazetteer.random_name().split(), "PER"
+
+
 all_augmenters = {
     "conll": CoNLLAugmenter,
     "wgold": WGoldAugmenter,
@@ -282,4 +316,7 @@ all_augmenters = {
     "word_names": WordNamesAugmenter,
     "dekker_fantasy": DekkerFantasyAugmenter,
     "the_elder_scrolls": TheElderScrollsAugmenter,
+    "evangelion": EvangelionAugmenter,
+    "shrek": ShrekAugmenter,
+    "star_wars": StarWarsAugmenter,
 }

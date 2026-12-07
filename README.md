@@ -32,6 +32,22 @@ Some API documentation is available using `sphinx`. Go the the `docs` directory,
 
 Use the `train.py` script to train a model. To see all the possible options, use `python train.py --help`.
 
+## Character-name augmentation sets
+
+The `evangelion`, `shrek`, and `star_wars` strategies replace `PER` mentions with names from their corresponding gazetteers. You can enable all three with:
+
+```sh
+poetry run python train.py\
+       --epochs-nb 2\
+       --batch-size 4\
+       --context-size 1\
+       --data-aug-strategies '{"PER": ["evangelion", "shrek", "star_wars"]}'\
+       --data-aug-frequencies '{"PER": [0.1, 0.1, 0.1]}'\
+       --model-path character_augmented_model.pth
+```
+
+Each frequency applies to its strategy, so `0.1` for all three adds approximately 10% augmented examples per strategy.
+
 
 # Evaluating a model
 
